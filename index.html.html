@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Estudiantina</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f3ff;--card:#fff;--tx:#1d1640;--mu:#6b6590;--p:#6c3cf0;--p2:#ff4fa3;--ac:#ffb400;--ok:#12a36b;--bad:#e5484d;--bd:#e4defa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#120d2b;--card:#1d1743;--tx:#f1edff;--mu:#a49dd0;--bd:#33295f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#120d2b;--card:#1d1743;--tx:#f1edff;--mu:#a49dd0;--bd:#33295f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{background:linear-gradient(120deg,var(--p),var(--p2));color:#fff;padding:18px 16px 22px;text-align:center}
+header h1{margin:0;font-size:26px;letter-spacing:1px}header small{opacity:.9}
+main{max-width:820px;margin:-12px auto 0;padding:0 12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:12px 0;animation:pop .35s both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+h2{margin:6px 0 8px;font-size:20px}h3{margin:0 0 6px;font-size:16px}.mu{color:var(--mu);font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:20;overflow-x:auto}
+nav button{flex:1;min-width:58px;background:none;border:0;color:var(--mu);font-size:10.5px;padding:4px 2px;cursor:pointer;border-radius:12px;position:relative}
+nav button b{display:block;font-size:20px}nav button.on{color:var(--p);background:var(--bd)}
+.badge{position:absolute;top:0;right:10px;background:var(--bad);color:#fff;border-radius:9px;font-size:10px;padding:0 5px}
+button.b,.b{background:linear-gradient(120deg,var(--p),var(--p2));color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:14px}
+button.s{background:var(--bd);color:var(--tx);border:0;border-radius:10px;padding:6px 10px;cursor:pointer}
+button.d{background:var(--bad);color:#fff;border:0;border-radius:10px;padding:6px 10px;cursor:pointer}
+input,select,textarea{width:100%;padding:10px;margin:4px 0;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+.podio{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:190px;margin:10px 0}
+.pd{flex:1;max-width:130px;text-align:center;border-radius:14px 14px 0 0;color:#fff;font-weight:800;display:flex;flex-direction:column;justify-content:flex-end;padding:6px 2px;transition:height .8s}
+.pd span{font-size:12px;font-weight:600;word-break:break-word}.pd .m{font-size:28px}
+.g1{background:linear-gradient(#ffd34d,#f59e0b);height:100%}.g2{background:linear-gradient(#cfd6e6,#8a94ab);height:75%}.g3{background:linear-gradient(#e9a36a,#b4631f);height:58%}
+.rk{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)}.rk:last-child{border:0}.rk .n{width:28px;font-weight:800;color:var(--p)}.rk .nm{flex:1}.rk .pt{font-weight:800}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;background:var(--bd);color:var(--tx)}
+.t-ok{background:var(--ok);color:#fff}.t-no{background:var(--bad);color:#fff}.t-wa{background:var(--ac);color:#000}
+.big{font-size:42px;font-weight:900;background:linear-gradient(120deg,var(--p),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.emo{font-size:34px}.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--ok);color:#fff;padding:12px 20px;border-radius:30px;font-weight:800;z-index:50;animation:pop .4s both}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.chips button{white-space:nowrap}.chips .on{background:var(--p);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;border-bottom:1px solid var(--bd);text-align:left}
+.wrap{overflow-x:auto}.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--p)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}.ban{background:linear-gradient(120deg,var(--ac),var(--p2));color:#000;font-weight:700}</style></head><body>
+<header><div class="emo">🏆</div><h1>ESTUDIANTINA</h1><small>¡Sumá puntos para tu curso!</small></header>
+<main id="app"><div class="card">Cargando…</div></main>
+<nav id="nav"></nav>
+<script>
+const DAYS=['Lunes','Martes','Miércoles','Jueves','Viernes'],GEN=['Pop','Rock','Cumbia','Cuarteto','Urbano','Otros'];
+const TYPES={trivia:'🧠 Trivia',adivinanza:'🔮 Adivinanza',rapidez:'⚡ Rapidez',diario:'📅 Desafío diario',foto:'📸 Foto',creativo:'🎨 Creativo',encuesta:'🗳️ Encuesta'};
+const AUTO=['trivia','adivinanza','rapidez','diario'],REV=['foto','creativo'];
+const PUB=['members','acts','parts','appr','points','posts','comments','reacts','fres','gal','galres','songs','songres','votes','notifs','courses','config'],ADM=['reqs','codes','real','flags','audit'];
+const S={};[...PUB,...ADM].forEach(k=>S[k]=[]);
+let db,U,uid,admin=false,tab='inicio',atab='solicitudes',rday='all',hf={c:'',d:''},gen='',pend=false,err='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const $=i=>document.getElementById(i),V=i=>($(i)?.value||'').trim();
+const get=(k,id)=>S[k].find(x=>x.id===id),fmt=t=>t?new Date(t).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+const url=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
+const cfg=()=>({showRank:false,songLimit:3,songPts:10,voteN:5,votePts:20,strikeLimit:3,penalty:20,auto:true,words:'',hour:9,rem:'¡La Estudiantina te espera! Entrá y participá hoy.\n¡No te olvides de sumar puntos para tu curso!\n¡Tu participación puede hacer la diferencia!',...(get('config','main')||{})});
+const M=()=>get('members',uid),course=()=>M()?.course,nickOf=u=>get('members',u)?.nick||'🛡️ Coordinación';
+const status=a=>{const n=Date.now();return a.closed?'finalizada':n<a.start?'pronto':n>a.end?'cerrada':'abierta'};
+const aud=m=>db.collection('audit').add({by:U.name,m,ts:Date.now()});
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
+const w=async f=>{try{await f()}catch(e){toast('⚠️ '+(e.message||'No se pudo guardar'))}};
+
+/* moderación: detecta variantes (leet, símbolos, letras repetidas, espacios) */
+const BAD=['idiot','estupid','imbecil','mierda','puta','puto','pelotud','forro','hdp','hijo de pu','conchud','trolo','mogolic','retrasad','sudaca','suicidate','muerete','te voy a matar','te mato','violar','asqueros'];
+function flagged(t){const L={'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','@':'a','$':'s','!':'i','€':'e','8':'b'};
+ const n=norm(t).replace(/[0134578@$!€]/g,c=>L[c]),z=x=>x.replace(/(.)\1+/g,'$1');
+ const a=' '+z(n.replace(/[^a-z ]/g,' ')),b=z(n.replace(/[^a-z]/g,''));
+ return[...BAD,...cfg().words.split(',').map(norm).filter(Boolean)].some(w=>{const x=z(w);return a.includes(' '+x)||(x.length>=5&&b.includes(x.replace(/ /g,'')))})}
+const strikes=u=>S.fres.filter(f=>f.uid===u&&(f.action==='warn'||f.action==='pen')).length;
+const vis=x=>admin||(!x.held||x.uid===uid||get('fres',x.id)?.action==='ok')&&get('fres',x.id)?.action!=='del';
+async function submit(col,data,text){const bad=flagged(text||'');const r=await db.collection(col).add({...data,held:bad});
+ if(bad){await db.doc('flags/'+r.id).set({col,uid,text:String(text).slice(0,300),ts:Date.now()});toast(`⚠️ Advertencia: el contenido no cumple las normas y quedó en revisión (${strikes(uid)}/${cfg().strikeLimit} advertencias confirmadas).`)}}
+
+/* puntos */
+function evalPart(p){const a=get('acts',p.actId),m=get('members',p.uid);if(!a||!m)return{pts:0,st:'—'};
+ if(p.held&&get('fres',p.id)?.action!=='ok')return{pts:0,st:'en revisión'};
+ if(p.ts<a.start||p.ts>a.end)return{pts:0,st:'fuera de horario'};
+ const pp=a.partPts||0,cp=a.corrPts||0,bn=a.bonus||0;
+ if(AUTO.includes(a.type)){const ok=norm(p.answer)===norm(a.answer),fast=ok&&bn&&p.ts-a.start<=(a.end-a.start)*.25;return{pts:pp+(ok?cp:0)+(fast?bn:0),st:ok?'correcta':'incorrecta'}}
+ if(a.type==='encuesta')return{pts:pp,st:'registrada'};
+ const r=get('appr',p.id);return r?r.ok?{pts:pp+cp+(r.bonus||0),st:'aprobada'}:{pts:0,st:'rechazada'}:{pts:0,st:'pendiente'}}
+function entries(){const c=cfg(),L=S.points.map(p=>({course:p.course,day:p.day,act:p.act,pts:p.pts,note:p.note,by:p.byName,ts:p.ts,type:p.kind||'Coordinador'})),seen={};
+ [...S.parts].sort((a,b)=>a.ts-b.ts).forEach(p=>{const a=get('acts',p.actId),m=get('members',p.uid),e=evalPart(p);if(!e.pts||!m)return;
+  if(a.scope==='grupal'){const k=a.id+'|'+m.course;if(seen[k])return;seen[k]=1}
+  L.push({course:m.course,day:a.day,act:a.title,pts:e.pts,by:'Automático',ts:p.ts,type:a.scope==='grupal'?'Grupal':'Alumno'})});
+ S.songs.forEach(s=>{const m=get('members',s.uid);if(!m||!get('songres',s.id)?.ok)return;
+  if(c.songPts)L.push({course:m.course,day:s.day,act:'Playlist: '+s.title,pts:c.songPts,by:'Automático',ts:s.ts,type:'Playlist'});
+  if(c.votePts&&S.votes.filter(v=>v.sid===s.id).length>=c.voteN)L.push({course:m.course,day:s.day,act:'Playlist (votos): '+s.title,pts:c.votePts,by:'Automático',ts:s.ts,type:'Playlist'})});
+ S.gal.forEach(g=>{const r=get('galres',g.id),m=get('members',g.uid);if(r?.ok&&r.pts&&m)L.push({course:m.course,act:'Foto aprobada',pts:r.pts,by:'Automático',ts:g.ts,type:'Galería'})});return L}
+function totals(day){const m={};S.courses.forEach(c=>m[c.name]=0);entries().forEach(e=>{if(day!=='all'&&e.day!==day)return;m[e.course]=(m[e.course]||0)+e.pts});
+ return Object.entries(m).map(([name,pts])=>({name,pts})).sort((a,b)=>b.pts-a.pts||a.name.localeCompare(b.name))}
+const myPts=()=>totals('all').find(t=>t.name===course())?.pts||0;
+
+/* vistas */
+function rankHTML(day){const t=totals(day);if(!t.length)return'<p class="mu">Sin cursos cargados.</p>';
+ const o=[t[1],t[0],t[2]].map((x,i)=>x&&{...x,cl:['g2','g1','g3'][i],m:['🥈','🥇','🥉'][i]}).filter(Boolean);
+ return`<div class="podio">${o.map(x=>`<div class="pd ${x.cl}"><div class="m">${x.m}</div><span>${esc(x.name)}</span>${x.pts} pts</div>`).join('')}</div>`+t.map((x,i)=>`<div class="rk"><div class="n">${i+1}°</div><div class="nm">${esc(x.name)}${i?`<div class="mu">a ${t[i-1].pts-x.pts} pts del anterior</div>`:''}</div><div class="pt">${x.pts}</div></div>`).join('')}
+const canRank=()=>admin||cfg().showRank;
+function reminder(){const c=cfg(),L=c.rem.split('\n').filter(Boolean),d=new Date(),k=d.toDateString();if(!L.length||d.getHours()<c.hour||localStorage.getItem('rem')===k)return'';
+ return`<div class="card ban">🔔 ${esc(L[Math.floor(d/864e5)%L.length])} <button class="s" onclick="localStorage.setItem('rem','${k}');render(1)">OK</button></div>`}
+function vInicio(){const open=S.acts.filter(a=>status(a)==='abierta'),dly=open.find(a=>a.type==='diario');
+ return reminder()+`<div class="card"><h2>¡Hola${M()?', '+esc(M().nick):''}! 👋</h2>${M()?`<div class="mu">Tu curso: <b>${esc(course())}</b></div><div class="big">${myPts()} pts</div>`:'<div class="mu">Modo coordinador.</div>'}</div>
+ <div class="card"><h3>🔥 Desafío del día</h3>${dly?actCard(dly,1):'<p class="mu">Hoy no hay desafío diario.</p>'}</div>
+ <div class="card"><h3>🎮 Abiertas (${open.length})</h3>${open.slice(0,4).map(a=>`<div class="rk"><span class="emo">${esc(a.emoji)}</span><div class="nm">${esc(a.title)}<div class="mu">cierra ${fmt(a.end)}</div></div></div>`).join('')||'<p class="mu">Ninguna por ahora.</p>'}<button class="s" onclick="go('juegos')">Ver actividades</button></div>`}
+function vRanking(){const mc=course();let h=`<div class="card"><h2>🏆 Ranking</h2>`;
+ if(canRank())h+=`<div class="chips">${['all',...DAYS].map(x=>`<button class="s ${rday===x?'on':''}" onclick="rday='${x}';render(1)">${x==='all'?'General':x}</button>`).join('')}</div>${rankHTML(rday)}${admin?`<p class="mu">Alumnos: ${cfg().showRank?'ven':'NO ven'} el ranking general (Config).</p>`:''}`;
+ else h+=`<p class="mu">El ranking general está oculto por los coordinadores.</p><div class="big">${myPts()} pts</div><p class="mu">Puntaje de ${esc(mc||'')}</p>`;
+ const L=entries().filter(e=>(admin?(!hf.c||e.course===hf.c):e.course===mc)&&(!hf.d||e.day===hf.d)).sort((a,b)=>b.ts-a.ts);
+ return h+`</div><div class="card"><h2>📜 Historial${admin?'':' de tu curso'}</h2><div class="row">${admin?`<select onchange="hf.c=this.value;render(1)"><option value="">Todos los cursos</option>${S.courses.map(c=>`<option ${hf.c===c.name?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`:''}<select onchange="hf.d=this.value;render(1)"><option value="">Todos los días</option>${DAYS.map(c=>`<option ${hf.d===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="wrap"><table><tr><th>Día</th><th>Actividad</th><th>Pts</th><th>Tipo</th></tr>${L.map(e=>`<tr><td>${esc(e.day||'')}</td><td>${admin?esc(e.course)+' · ':''}${esc(e.act)}${e.note?`<div class="mu">${esc(e.note)}</div>`:''}</td><td><b>${e.pts}</b></td><td>${e.type}</td></tr>`).join('')||'<tr><td colspan=4 class="mu">Sin movimientos.</td></tr>'}</table></div></div>`}
+function actCard(a){const st=status(a),mine=S.parts.filter(p=>p.actId===a.id&&p.uid===uid),max=a.max||1;let b='';
+ b+=mine.map(p=>{const e=evalPart(p);return`<span class="tag ${e.pts?'t-ok':e.st==='pendiente'||e.st==='en revisión'?'t-wa':'t-no'}">${e.st}${e.pts?' · +'+e.pts:''}</span> `}).join('');
+ if(a.type==='encuesta'&&mine.length)b+=pollRes(a);
+ if(st==='abierta'&&M()&&mine.length<max){const o=(a.options||'').split(',').map(s=>s.trim()).filter(Boolean);
+  b+=o.length?o.map(x=>`<label style="display:block;padding:6px 0"><input type="radio" name="r${a.id}" value="${esc(x)}" style="width:auto"> ${esc(x)}</label>`).join(''):`<input id="r${a.id}" placeholder="${REV.includes(a.type)?'Link o descripción de tu producción':'Tu respuesta'}">`;
+  b+=`<button class="b" onclick="join('${a.id}')">Participar (${mine.length}/${max})</button>`}
+ const tot=(a.partPts||0)+(a.corrPts||0);
+ return`<div class="card"><div class="row" style="flex-wrap:nowrap"><span class="emo">${esc(a.emoji)}</span><div><h3>${esc(a.title)}</h3><span class="tag">${TYPES[a.type]}</span> <span class="tag ${st==='abierta'?'t-ok':''}">${st}</span> <span class="tag t-wa">hasta ${tot+(a.bonus||0)} pts · ${a.scope==='grupal'?'grupal':'individual'}</span></div></div><p>${esc(a.desc)}</p><p class="mu">📌 ${esc(a.instr)}<br>🕒 ${fmt(a.start)} → ${fmt(a.end)} · ${esc(a.day||'')}<br>Participación ${a.partPts||0} · acierto ${a.corrPts||0}${a.bonus?' · bonus '+a.bonus:''}</p>${b}</div>`}
+function pollRes(a){const ps=S.parts.filter(p=>p.actId===a.id);return(a.options||'').split(',').map(s=>s.trim()).filter(Boolean).map(x=>{const n=ps.filter(p=>p.answer===x).length;return`<div class="mu">${esc(x)} — ${n}</div><div class="bar"><i style="width:${ps.length?n*100/ps.length:0}%"></i></div>`}).join('')}
+const vAct=()=>`<h2 style="margin:14px 4px">🎮 Actividades</h2>`+([...S.acts].sort((a,b)=>a.start-b.start).map(a=>actCard(a)).join('')||'<div class="card mu">Aún no hay actividades publicadas.</div>');
+const EM=['👍','😂','🔥','❤️','👏'];
+function reacts(id){const rs=S.reacts.filter(r=>r.pid===id);return`<div class="chips">${EM.map(e=>`<button class="s ${rs.some(r=>r.uid===uid&&r.e===e)?'on':''}" onclick="react('${id}','${e}')">${e} ${rs.filter(r=>r.e===e).length||''}</button>`).join('')}</div>`}
+function vSocial(){return`<div class="card"><h2>💬 Interacción</h2><textarea id="pt" placeholder="Compartí algo con tu comunidad (se publica con tu apodo)…"></textarea><button class="b" onclick="post()">Publicar</button></div>`+
+ [...S.posts].filter(vis).sort((a,b)=>b.ts-a.ts).map(p=>{const cs=S.comments.filter(c=>c.pid===p.id&&vis(c)).sort((a,b)=>a.ts-b.ts);
+ return`<div class="card"><b>${esc(nickOf(p.uid))}</b> <span class="mu">${fmt(p.ts)}</span>${p.held&&!get('fres',p.id)?'<span class="tag t-wa">en revisión</span>':''}<p>${esc(p.text)}</p>${reacts(p.id)}${admin||p.uid===uid?`<button class="d" onclick="del('posts','${p.id}')">Borrar</button>`:''}
+ ${cs.map(c=>`<div class="mu"><b>${esc(nickOf(c.uid))}:</b> ${esc(c.text)}${admin?` <a href="#" onclick="del('comments','${c.id}');return false">✕</a>`:''}</div>`).join('')}
+ <div class="row" style="flex-wrap:nowrap"><input id="c${p.id}" placeholder="Comentar…"><button class="s" style="flex:0" onclick="comment('${p.id}')">Enviar</button></div></div>`}).join('')}
+function vGal(){const L=[...S.gal].filter(g=>vis(g)&&(get('galres',g.id)?.ok||g.uid===uid||admin)&&get('galres',g.id)?.ok!==false).sort((a,b)=>(get('galres',b.id)?.feat?1:0)-(get('galres',a.id)?.feat?1:0)||b.ts-a.ts);
+ return`<div class="card"><h2>📸 Momentos de la Estudiantina</h2><p class="mu">No subas fotos de personas sin su consentimiento ni datos personales. Un coordinador aprueba cada foto antes de que sea pública.</p><input id="gf" type="file" accept="image/*"><input id="gd" placeholder="Descripción"><select id="ga"><option value="">Asociar a una actividad (opcional)</option>${S.acts.map(a=>`<option value="${a.id}">${esc(a.title)}</option>`).join('')}</select><button class="b" onclick="upGal()">Subir</button></div><div class="gal">${L.map(g=>{const r=get('galres',g.id);return`<div class="card" style="margin:0;padding:8px"><img src="${esc(g.url)}" loading="lazy" alt=""><div class="mu">${r?.feat?'⭐ ':''}${esc(nickOf(g.uid))}${r?.ok?'':' · <b>pendiente</b>'}</div><div style="font-size:13px">${esc(g.desc)}</div>${reacts(g.id)}${admin?`<button class="d" onclick="del('gal','${g.id}')">Borrar</button>`:''}</div>`}).join('')}</div>`}
+function vPl(){const c=cfg(),today=DAYS[(new Date().getDay()+6)%7]||'Lunes',L=S.songs.filter(s=>(get('songres',s.id)?.ok||s.uid===uid||admin)&&vis(s)&&get('songres',s.id)?.ok!==false).map(s=>({...s,v:S.votes.filter(v=>v.sid===s.id).length})).filter(s=>!gen||s.genre===gen).sort((a,b)=>b.v-a.v);
+ return`<div class="card"><h2>🎵 La Playlist de la Estudiantina</h2><p class="mu">Podés proponer hasta ${c.songLimit} canciones por jornada.</p><div class="row"><input id="st" placeholder="Canción"><input id="sa" placeholder="Artista"></div><input id="sl" placeholder="Link de Spotify / YouTube Music (opcional)"><div class="row"><select id="sg">${GEN.map(g=>`<option>${g}</option>`).join('')}</select><select id="sd">${DAYS.map(d=>`<option ${d===today?'selected':''}>${d}</option>`).join('')}</select></div><button class="b" onclick="addSong()">Proponer</button></div>
+ <div class="card"><div class="chips"><button class="s ${gen?'':'on'}" onclick="gen='';render(1)">Todas</button>${GEN.map(g=>`<button class="s ${gen===g?'on':''}" onclick="gen='${g}';render(1)">${g}</button>`).join('')}</div>${L.map(s=>`<div class="rk"><div class="nm"><b>${esc(s.title)}</b> — ${esc(s.artist)}<div class="mu">${esc(s.genre)} · ${esc(s.day)} · ${esc(nickOf(s.uid))}${get('songres',s.id)?.ok?'':' · pendiente'} ${url(s.link)?`· <a href="${url(s.link)}" target="_blank" rel="noopener">link</a>`:''}</div></div><button class="s ${S.votes.some(v=>v.id===s.id+'_'+uid)?'on':''}" onclick="vote('${s.id}')">👍 ${s.v}</button></div>`).join('')||'<p class="mu">Todavía no hay canciones.</p>'}</div>`}
+function vAvisos(){const L=S.notifs.filter(n=>n.at<=Date.now()).sort((a,b)=>b.at-a.at);return`<h2 style="margin:14px 4px">🔔 Avisos y novedades</h2>`+(L.map(n=>`<div class="card"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><span class="mu">${fmt(n.at)}</span></div>`).join('')||'<div class="card mu">Sin avisos.</div>')}
+function vPerfil(){const mp=S.parts.filter(p=>p.uid===uid).sort((a,b)=>b.ts-a.ts);return`<div class="card"><h2>👤 Mi perfil</h2><p><b>${esc(M()?.nick||'Coordinación')}</b><br>${course()?'Curso: '+esc(course()):''}</p><p class="mu">Los demás solo ven tu apodo. Tu nombre real lo ven únicamente los coordinadores.</p>${M()?`<p class="mu">Advertencias confirmadas: ${strikes(uid)} de ${cfg().strikeLimit}</p>`:''}</div><div class="card"><h3>Mis participaciones</h3>${mp.map(p=>{const a=get('acts',p.actId),e=evalPart(p);return`<div class="rk"><div class="nm">${esc(a?.title||'(eliminada)')}</div><span class="tag ${e.pts?'t-ok':'t-wa'}">${e.st}</span><b>${e.pts}</b></div>`}).join('')||'<p class="mu">Aún no participaste.</p>'}</div>`}
+function vReg(){const sent=localStorage.getItem('sent')===uid;
+ if(sent)return`<div class="card"><h2>⏳ Solicitud enviada</h2><p>Un coordinador validará tu código y te dará acceso.</p><button class="s" onclick="localStorage.removeItem('sent');render(1)">Volver a intentar</button></div>`;
+ return`<div class="card"><h2>📝 Registro</h2><p class="mu">Necesitás el código que te dieron los coordinadores. Tu nombre real queda privado.</p><input id="rn" placeholder="Nombre y apellido (privado)"><input id="rk" placeholder="Apodo anónimo (3 a 16 caracteres)" maxlength="16"><input id="rc" placeholder="Código de acceso" style="text-transform:uppercase"><button class="b" onclick="register()">Solicitar acceso</button></div>`}
+function vAdmin(){const T=['solicitudes','codigos','alumnos','actividades','aprobar','puntos','moderacion','avisos','config'],sel=(id,a)=>`<select id="${id}">${a.map(x=>`<option>${esc(x)}</option>`).join('')}</select>`,rn=u=>get('real',u)?.name||'?';let h='';
+ if(atab==='solicitudes')h=`<h3>Solicitudes de acceso</h3><p class="mu">Con "alta automática" activa, se aprueban solas las válidas mientras tengas el panel abierto.</p>${S.reqs.map(r=>{const e=reqCheck(r);return`<div class="rk"><div class="nm"><b>${esc(r.nick)}</b> · ${esc(r.name)}<div class="mu">código ${esc(r.code)} ${e?'· ❌ '+e:'· ✅ válido'}</div></div>${e?'':`<button class="s" onclick="approveReq('${r.id}')">Aprobar</button>`}<button class="d" onclick="db.doc('reqs/${r.id}').delete()">Rechazar</button></div>`}).join('')||'<p class="mu">Sin solicitudes.</p>'}`;
+ if(atab==='codigos')h=`<h3>Códigos de alumnos</h3><div class="row">${sel('kc',S.courses.map(c=>c.name))}<input id="km" type="number" placeholder="Usos máximos" value="30"></div><button class="b" onclick="addCode()">Generar código</button>${S.codes.map(c=>`<div class="rk"><div class="nm"><b>${esc(c.code)}</b> · ${esc(c.course)}<div class="mu">${S.members.filter(m=>m.codeId===c.id).length}/${c.max} usos · ${c.active?'activo':'desactivado'}</div></div><button class="s" onclick="codeAct('${c.id}','t')">${c.active?'Desactivar':'Activar'}</button><button class="s" onclick="codeAct('${c.id}','r')">Renovar</button><button class="s" onclick="codeAct('${c.id}','m')">Usos</button></div>`).join('')}`;
+ if(atab==='alumnos')h=`<h3>Alumnos (${S.members.length})</h3>${S.members.map(m=>`<div class="rk"><div class="nm"><b>${esc(m.nick)}</b> · ${esc(rn(m.id))}<div class="mu">advertencias: ${strikes(m.id)} ${m.active===false?'· SUSPENDIDO':''}</div></div><select onchange="setCourse('${m.id}',this.value)">${S.courses.map(c=>`<option ${c.name===m.course?'selected':''}>${esc(c.name)}</option>`).join('')}</select><button class="s" onclick="suspend('${m.id}')">${m.active===false?'Reactivar':'Suspender'}</button></div>`).join('')}`;
+ if(atab==='actividades')h=`<h3>Nueva actividad</h3><div class="row"><input id="an" placeholder="Nombre"><input id="ae" placeholder="Emoji" maxlength="4" value="🎯"></div><div class="row"><select id="at">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>${sel('ad',DAYS)}<select id="asc"><option value="individual">Puntos individuales</option><option value="grupal">Puntos grupales (1 vez por curso)</option></select></div><div class="row"><input id="ap" type="number" placeholder="Pts por participar" value="10"><input id="ar" type="number" placeholder="Pts por acierto/aprobación" value="40"><input id="ab" type="number" placeholder="Bonus rapidez/creatividad" value="0"><input id="am" type="number" placeholder="Máx. participaciones" value="1"></div><textarea id="ac" placeholder="Descripción"></textarea><textarea id="ai" placeholder="Instrucciones / pregunta"></textarea><div class="row"><input id="ao" placeholder="Opciones separadas por coma"><input id="aa" placeholder="Respuesta correcta"></div><div class="row"><div>Inicio<input id="as" type="datetime-local"></div><div>Fin<input id="af" type="datetime-local"></div></div><button class="b" onclick="addAct()">Crear</button><h3 style="margin-top:14px">Existentes</h3>${S.acts.map(a=>`<div class="rk"><span>${esc(a.emoji)}</span><div class="nm">${esc(a.title)}<div class="mu">${status(a)} · ${a.partPts||0}/${a.corrPts||0}/${a.bonus||0}</div></div><button class="s" onclick="actAct('${a.id}','c')">${a.closed?'Reabrir':'Finalizar'}</button><button class="s" onclick="actAct('${a.id}','p')">Pts</button><button class="d" onclick="actAct('${a.id}','d')">✕</button></div>`).join('')}`;
+ if(atab==='aprobar'){const P=S.parts.filter(p=>REV.includes(get('acts',p.actId)?.type)&&evalPart(p).st==='pendiente'),G=S.gal.filter(g=>!get('galres',g.id)&&vis(g)),So=S.songs.filter(s=>!get('songres',s.id)&&vis(s));
+  const bt=(c,id,x)=>`<button class="s" onclick="${c}('${id}',true)">✅</button><button class="d" onclick="${c}('${id}',false)">✖</button>`;
+  h=`<h3>Participaciones</h3>${P.map(p=>`<div class="rk"><div class="nm"><b>${esc(get('acts',p.actId).title)}</b> · ${esc(nickOf(p.uid))}<div class="mu">${esc(p.answer)}</div></div>${bt('appr',p.id)}<button class="s" onclick="appr('${p.id}',true,1)">⭐</button></div>`).join('')||'<p class="mu">Nada.</p>'}<h3>Fotos</h3>${G.map(g=>`<div class="rk"><img src="${esc(g.url)}" style="width:70px;height:70px;object-fit:cover;border-radius:8px"><div class="nm">${esc(nickOf(g.uid))}<div class="mu">${esc(g.desc)}</div></div>${bt('galOk',g.id)}<button class="s" onclick="galOk('${g.id}',true,1)">⭐</button></div>`).join('')||'<p class="mu">Nada.</p>'}<h3>Canciones</h3>${So.map(s=>`<div class="rk"><div class="nm"><b>${esc(s.title)}</b> — ${esc(s.artist)}<div class="mu">${esc(nickOf(s.uid))}</div></div>${bt('songOk',s.id)}</div>`).join('')||'<p class="mu">Nada.</p>'}`}
+ if(atab==='puntos')h=`<h3>Registrar / corregir puntos</h3><div class="row">${sel('pd',DAYS)}${sel('pc',S.courses.map(c=>c.name))}</div><div class="row"><input id="pn" placeholder="Actividad"><input id="pp" type="number" placeholder="Puntos (negativo = descuento)"></div><input id="po" placeholder="Motivo"><button class="b" onclick="addPts()">Guardar</button><h3 style="margin-top:14px">Auditoría</h3><div class="wrap"><table>${[...S.audit.map(a=>({ts:a.ts,t:a.by+': '+a.m})),...S.points.map(p=>({ts:p.ts,t:`${p.byName}: ${p.pts} pts a ${p.course} (${p.act}) — ${p.note}`}))].sort((a,b)=>b.ts-a.ts).map(r=>`<tr><td>${fmt(r.ts)}</td><td>${esc(r.t)}</td></tr>`).join('')}</table></div>`;
+ if(atab==='moderacion')h=`<h3>Contenido retenido</h3>${S.flags.filter(f=>!get('fres',f.id)).map(f=>`<div class="rk"><div class="nm"><b>${esc(nickOf(f.uid))}</b> · ${esc(get('members',f.uid)?.course||'')} <span class="mu">(${strikes(f.uid)} adv.)</span><div class="mu">${esc(f.text)}</div></div><button class="s" onclick="modAct('${f.id}','ok')">Permitir</button><button class="s" onclick="modAct('${f.id}','warn')">Advertir</button><button class="d" onclick="modAct('${f.id}','pen')">Penalizar</button><button class="d" onclick="modAct('${f.id}','del')">Borrar</button></div>`).join('')||'<p class="mu">Nada para revisar.</p>'}<p class="mu">Nada resta puntos sin tu confirmación.</p>`;
+ if(atab==='avisos')h=`<h3>Recordatorio diario</h3><textarea id="rm" rows="4">${esc(cfg().rem)}</textarea><div class="row"><input id="rh" type="number" min="0" max="23" value="${cfg().hour}"><button class="b" onclick="saveCfg({rem:V('rm'),hour:+V('rh')})">Guardar mensajes y hora</button></div><h3 style="margin-top:14px">Aviso especial / programado</h3><input id="nt" placeholder="Título"><textarea id="nb" placeholder="Mensaje"></textarea><div>Enviar el (vacío = ahora)<input id="nw" type="datetime-local"></div><button class="b" onclick="addNotif()">Publicar</button>${S.notifs.sort((a,b)=>b.at-a.at).map(n=>`<div class="rk"><div class="nm">${esc(n.title)}<div class="mu">${fmt(n.at)}</div></div><button class="d" onclick="del('notifs','${n.id}')">✕</button></div>`).join('')}`;
+ if(atab==='config'){const c=cfg();h=`<h3>Configuración</h3><label><input type="checkbox" id="cs" ${c.showRank?'checked':''} style="width:auto"> Mostrar ranking general a los alumnos</label><br><label><input type="checkbox" id="ca" ${c.auto?'checked':''} style="width:auto"> Alta automática de solicitudes válidas</label><div class="row"><div>Canciones por día<input id="c1" type="number" value="${c.songLimit}"></div><div>Pts por canción aprobada<input id="c2" type="number" value="${c.songPts}"></div><div>Votos para bonus<input id="c3" type="number" value="${c.voteN}"></div><div>Pts bonus por votos<input id="c4" type="number" value="${c.votePts}"></div><div>Advertencias permitidas<input id="c5" type="number" value="${c.strikeLimit}"></div><div>Pts de penalización<input id="c6" type="number" value="${c.penalty}"></div></div><input id="cw" placeholder="Palabras extra a vigilar (coma)" value="${esc(c.words)}"><button class="b" onclick="saveCfg({showRank:$('cs').checked,auto:$('ca').checked,songLimit:+V('c1'),songPts:+V('c2'),voteN:+V('c3'),votePts:+V('c4'),strikeLimit:+V('c5'),penalty:+V('c6'),words:V('cw')})">Guardar</button><h3 style="margin-top:14px">Cursos</h3><div class="row"><input id="cn" placeholder="Ej: 4.º año A"><button class="b" style="flex:0" onclick="addCourse()">Agregar</button></div>${S.courses.map(x=>`<div class="rk"><div class="nm">${esc(x.name)}</div><button class="d" onclick="del('courses','${x.id}')">✕</button></div>`).join('')}`}
+ return`<div class="card"><h2>🛠️ Panel de coordinadores</h2><div class="chips">${T.map(t=>`<button class="s ${atab===t?'on':''}" onclick="atab='${t}';render(1)">${t}${t==='solicitudes'&&S.reqs.length?' ('+S.reqs.length+')':''}${t==='moderacion'&&S.flags.filter(f=>!get('fres',f.id)).length?' !':''}</button>`).join('')}</div>${h}</div>`}
+
+/* acciones */
+const go=t=>{tab=t;if(t==='avisos')localStorage.setItem('seen',Date.now());render(1);scrollTo(0,0)};
+const del=(k,id)=>confirm('¿Eliminar?')&&w(async()=>{await db.doc(k+'/'+id).delete();admin&&aud('Eliminó '+k+'/'+id)});
+const reqCheck=r=>{const c=S.codes.find(c=>c.code===r.code);return!c?'código inexistente':!c.active?'código desactivado':S.members.filter(m=>m.codeId===c.id).length>=(c.max||30)?'código agotado':S.members.some(m=>m.nick.toLowerCase()===String(r.nick).toLowerCase())?'apodo en uso':''};
+async function approveReq(id){const r=get('reqs',id),c=r&&!reqCheck(r)&&S.codes.find(c=>c.code===r.code);if(!c)return;
+ await w(async()=>{await db.doc('members/'+id).set({nick:r.nick,course:c.course,codeId:c.id,active:true,ts:Date.now()});await db.doc('real/'+id).set({name:r.name});await db.doc('reqs/'+id).delete();aud('Alta: '+r.nick+' → '+c.course)})}
+const busy=new Set();async function auto(){if(!admin||!cfg().auto)return;for(const r of S.reqs){if(busy.has(r.id)||reqCheck(r))continue;busy.add(r.id);await approveReq(r.id);busy.delete(r.id)}}
+function register(){const n=V('rn'),k=V('rk'),c=V('rc').toUpperCase();if(!n||k.length<3||!c)return toast('Completá todos los datos (apodo: mínimo 3 caracteres)');if(flagged(k))return toast('Elegí otro apodo');
+ w(async()=>{await db.doc('reqs/'+uid).set({name:n,nick:k,code:c,ts:Date.now()});localStorage.setItem('sent',uid);render(1)})}
+const addCode=()=>{const c=V('kc');if(!c)return toast('Primero creá cursos (Config)');const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];w(async()=>{await db.collection('codes').add({code:s,course:c,max:+V('km')||30,active:true,ts:Date.now()});aud('Creó código para '+c)})};
+function codeAct(id,t){const c=get('codes',id);w(async()=>{if(t==='t')await db.doc('codes/'+id).update({active:!c.active});if(t==='r'){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];await db.doc('codes/'+id).update({code:s})}
+ if(t==='m'){const m=parseInt(prompt('Usos máximos',c.max),10);if(m>0)await db.doc('codes/'+id).update({max:m})}aud('Modificó código de '+c.course)})}
+const setCourse=(id,c)=>w(async()=>{await db.doc('members/'+id).update({course:c});aud('Cambió de curso a '+nickOf(id)+' → '+c)});
+const suspend=id=>w(async()=>{const m=get('members',id);await db.doc('members/'+id).update({active:m.active===false});aud((m.active===false?'Reactivó a ':'Suspendió a ')+m.nick)});
+async function join(id){const a=get('acts',id),n=S.parts.filter(p=>p.actId===id&&p.uid===uid).length;if(status(a)!=='abierta')return toast('La actividad no está abierta');if(n>=(a.max||1))return toast('Ya completaste el máximo');
+ const o=document.querySelector(`input[name="r${id}"]:checked`),ans=o?o.value:V('r'+id);if(!ans)return toast('Elegí o escribí una respuesta');const pid=`${id}_${uid}_${n}`;
+ await w(async()=>{if((await db.doc('parts/'+pid).get()).exists)return toast('Ya participaste');const bad=flagged(ans);await db.doc('parts/'+pid).set({actId:id,uid,answer:ans,ts:Date.now(),held:bad});
+  if(bad){await db.doc('flags/'+pid).set({col:'parts',uid,text:ans.slice(0,300),ts:Date.now()});return toast('⚠️ Advertencia: tu respuesta quedó en revisión.')}
+  const e=evalPart(get('parts',pid)||{actId:id,uid,answer:ans,ts:Date.now()});toast(e.pts?`🎉 +${e.pts} puntos para tu curso!`:e.st==='pendiente'?'✅ Enviado: lo evaluará un coordinador':'Respuesta registrada')})}
+const num=i=>parseInt(V(i),10)||0;
+const addAct=()=>{const s=new Date(V('as')).getTime(),f=new Date(V('af')).getTime();if(!V('an')||isNaN(s)||isNaN(f)||f<=s)return toast('Revisá nombre y fechas');
+ w(async()=>{await db.collection('acts').add({title:V('an'),emoji:V('ae')||'🎯',type:V('at'),day:V('ad'),scope:V('asc'),partPts:num('ap'),corrPts:num('ar'),bonus:num('ab'),max:Math.max(1,num('am')),desc:V('ac'),instr:V('ai'),options:V('ao'),answer:V('aa'),start:s,end:f});
+  await db.collection('notifs').add({title:'¡Nueva actividad publicada!',body:V('an')+': entrá a descubrirla.',at:Date.now()});aud('Creó actividad '+V('an'));toast('Actividad creada')})};
+function actAct(id,t){const a=get('acts',id);w(async()=>{if(t==='c')await db.doc('acts/'+id).update({closed:!a.closed});
+ if(t==='p'){const v=(prompt('Puntos: participar,acierto,bonus',`${a.partPts||0},${a.corrPts||0},${a.bonus||0}`)||'').split(',').map(x=>parseInt(x,10));if(v.length===3&&v.every(x=>!isNaN(x)))await db.doc('acts/'+id).update({partPts:v[0],corrPts:v[1],bonus:v[2]})}
+ if(t==='d'&&confirm('¿Eliminar actividad?'))await db.doc('acts/'+id).delete();aud('Modificó actividad '+a.title+' ('+t+')')})}
+const appr=(id,ok,star)=>w(async()=>{let b=0;if(star)b=parseInt(prompt('Bonus por creatividad','0')||0,10)||0;await db.doc('appr/'+id).set({ok,bonus:b,by:U.name,ts:Date.now()});aud((ok?'Aprobó ':'Rechazó ')+'participación '+id)});
+const galOk=(id,ok,star)=>w(async()=>{const p=parseInt(prompt('Puntos para el curso por esta foto (0 = ninguno)','0'),10)||0;await db.doc('galres/'+id).set({ok,feat:!!star,pts:ok?p:0,by:U.name,ts:Date.now()});aud((ok?'Aprobó':'Rechazó')+' foto')});
+const songOk=(id,ok)=>w(async()=>{await db.doc('songres/'+id).set({ok,by:U.name,ts:Date.now()});aud((ok?'Aprobó':'Rechazó')+' canción')});
+const addPts=()=>{const p=parseInt(V('pp'),10),o=V('po'),c=V('pc'),a=V('pn');if(!c||isNaN(p)||!a||!o)return toast('Completá curso, puntos, actividad y motivo');
+ w(async()=>{await db.collection('points').add({day:V('pd'),course:c,act:a,pts:p,note:o,by:uid,byName:U.name,ts:Date.now()});toast('Puntos guardados')})};
+function modAct(id,a){const f=get('flags',id);w(async()=>{let pts=0;
+ if(a==='pen'){pts=parseInt(prompt('Puntos a descontar al curso',cfg().penalty),10);if(!(pts>0))return;await db.collection('points').add({day:'',course:get('members',f.uid)?.course||'',act:'Sanción',pts:-pts,note:'Moderación: '+f.text.slice(0,40),kind:'Sanción',by:uid,byName:U.name,ts:Date.now()})}
+ await db.doc('fres/'+id).set({action:a,uid:f.uid,pts,by:U.name,ts:Date.now()});aud('Moderación '+a+' sobre '+nickOf(f.uid))})}
+const saveCfg=p=>w(async()=>{await db.doc('config/main').set({...cfg(),...p});aud('Cambió configuración');toast('Guardado')});
+const addNotif=()=>V('nt')&&w(async()=>{await db.collection('notifs').add({title:V('nt'),body:V('nb'),at:V('nw')?new Date(V('nw')).getTime():Date.now()});toast('Publicado')});
+const addCourse=()=>V('cn')&&w(()=>db.collection('courses').add({name:V('cn')}));
+const post=()=>V('pt')&&w(async()=>{await submit('posts',{uid,text:V('pt'),ts:Date.now()},V('pt'))});
+const comment=id=>V('c'+id)&&w(async()=>{await submit('comments',{pid:id,uid,text:V('c'+id),ts:Date.now()},V('c'+id))});
+const react=(pid,e)=>{const id=pid+'_'+uid,r=get('reacts',id);w(()=>r&&r.e===e?db.doc('reacts/'+id).delete():db.doc('reacts/'+id).set({pid,uid,e}))};
+const vote=sid=>{const id=sid+'_'+uid;w(()=>S.votes.some(v=>v.id===id)?db.doc('votes/'+id).delete():db.doc('votes/'+id).set({sid,uid}))};
+function addSong(){const t=V('st'),a=V('sa'),d=V('sd');if(!t||!a)return toast('Escribí canción y artista');if(S.songs.filter(s=>s.uid===uid&&s.day===d).length>=cfg().songLimit)return toast('Llegaste al límite de canciones de esta jornada');
+ w(async()=>{await submit('songs',{uid,title:t,artist:a,link:V('sl'),genre:V('sg'),day:d,ts:Date.now()},t+' '+a);toast('Canción enviada para aprobación')})}
+async function upGal(){const f=$('gf').files[0];if(!f)return toast('Elegí una foto');const as=await claude.use('assets');if(!as)return toast('La subida de fotos no está disponible');
+ await w(async()=>{const im=await createImageBitmap(f),s=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.8)),r=await as.upload(b);await submit('gal',{uid,url:r.url,desc:V('gd'),actId:V('ga'),ts:Date.now()},V('gd'));toast('📸 Foto enviada: un coordinador la revisará')})}
+
+/* render */
+function render(force){const a=document.activeElement;if(!force&&a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('app').contains(a)){pend=true;return}pend=false;
+ const seen=+localStorage.getItem('seen')||0,nn=S.notifs.filter(n=>n.at>seen&&n.at<=Date.now()).length;
+ if(err){$('app').innerHTML=`<div class="card"><h2>Ingreso requerido</h2><p>${esc(err)}</p></div>`;$('nav').innerHTML='';return}
+ if(!admin&&!M()){$('nav').innerHTML='';$('app').innerHTML=vReg();return}
+ if(!admin&&M().active===false){$('nav').innerHTML='';$('app').innerHTML='<div class="card"><h2>Cuenta suspendida</h2><p>Hablá con un coordinador.</p></div>';return}
+ const T=[['inicio','🏠','Inicio'],['ranking','🏆','Ranking'],['juegos','🎮','Juegos'],['social','💬','Social'],['galeria','📸','Galería'],['playlist','🎵','Playlist'],['avisos','🔔','Avisos'],['perfil','👤','Perfil']];if(admin)T.push(['admin','🛠️','Panel']);
+ $('nav').innerHTML=T.map(([k,i,l])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')"><b>${i}</b>${l}${k==='avisos'&&nn&&tab!==k?`<span class="badge">${nn}</span>`:''}</button>`).join('');
+ const Vw={inicio:vInicio,ranking:vRanking,juegos:vAct,social:vSocial,galeria:vGal,playlist:vPl,avisos:vAvisos,perfil:vPerfil,admin:vAdmin};$('app').innerHTML=(Vw[tab]||vInicio)()}
+document.addEventListener('focusout',()=>setTimeout(()=>pend&&render(),150));
+setInterval(()=>render(),60000);
+(async()=>{try{const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u){err='Abrí la app desde una cuenta de Claude con acceso a este enlace.';return render()}
+ db=d;U=await u.me();uid=await u.id();admin=await u.canEdit();
+ [...PUB,...(admin?ADM:[])].forEach(k=>db.collection(k).onSnapshot(s=>{S[k]=s.docs.map(x=>({id:x.id,...x.data()}));render();if(admin&&['reqs','codes','members','config'].includes(k))auto()},e=>console.error(k,e)));render()}
+ catch(e){err='No se pudo conectar con la base de datos.';render()}})();
+
+</script></body></html>
